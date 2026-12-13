@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061426">
+  <title>FRAGMENT'S | ACTION AND STUFF</title>
+  <style>
+    :root {
+      --bg: #040b16;
+      --panel: rgba(8, 25, 46, .88);
+      --line: rgba(55, 190, 255, .32);
+      --cyan: #50d8ff;
+      --blue: #168cff;
+      --muted: #91abc4;
+      --white: #eaf8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(0,137,255,.24), transparent 52%),
+        linear-gradient(rgba(4,11,22,.94), rgba(4,11,22,.98)),
+        repeating-linear-gradient(0deg, transparent 0 39px, rgba(49,166,255,.07) 40px),
+        repeating-linear-gradient(90deg, transparent 0 39px, rgba(49,166,255,.07) 40px);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+      background: linear-gradient(115deg, transparent 42%, rgba(37,177,255,.055) 50%, transparent 58%);
+      background-size: 220% 100%; animation: scan 12s linear infinite;
+    }
+    @keyframes scan { to { background-position: -220% 0; } }
+    @keyframes pulse { 50% { box-shadow: 0 0 34px rgba(35,173,255,.24), inset 0 0 22px rgba(35,173,255,.08); } }
+    @keyframes float { 50% { transform: translateY(-7px); } }
+    @keyframes blink { 50% { opacity: .35; } }
+    .shell { width:min(1080px, calc(100% - 32px)); margin:auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid rgba(75,184,255,.18); }
+    .brand-mini { color:var(--cyan); font-size:12px; letter-spacing:.22em; font-weight:800; }
+    .status { color:#8df6d0; font:11px monospace; letter-spacing:.12em; }
+    .status::before { content:""; display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#5affc1; box-shadow:0 0 12px #5affc1; }
+    .hero { text-align:center; padding:78px 0 48px; position:relative; }
+    .eyebrow { color:var(--cyan); font:11px monospace; letter-spacing:.32em; text-transform:uppercase; }
+    h1 { margin:15px 0 8px; font-size:clamp(36px, 8vw, 76px); line-height:.98; letter-spacing:.07em; text-shadow:0 0 26px rgba(48,181,255,.45); }
+    h1 span { display:block; color:var(--cyan); font-size:.47em; letter-spacing:.24em; margin-top:15px; }
+    .subtitle { max-width:570px; margin:22px auto 0; color:var(--muted); line-height:1.7; font-size:14px; }
+    .orb { width:104px; height:104px; margin:0 auto 27px; border:1px solid rgba(75,205,255,.55); border-radius:28px; transform:rotate(45deg); display:grid; place-items:center; box-shadow:0 0 35px rgba(28,153,255,.18), inset 0 0 25px rgba(28,153,255,.12); animation:float 5s ease-in-out infinite; }
+    .orb-inner { width:48px; height:48px; border:2px solid var(--cyan); border-radius:13px; box-shadow:0 0 18px var(--blue); position:relative; }
+    .orb-inner::before,.orb-inner::after { content:""; position:absolute; background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
+    .orb-inner::before { width:7px;height:7px;left:7px;top:7px;border-radius:50%; }
+    .orb-inner::after { width:7px;height:7px;right:7px;bottom:7px;border-radius:50%; }
+    .panel { background:linear-gradient(145deg, rgba(10,34,59,.92), rgba(5,16,31,.94)); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 65px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.04); }
+    .access { max-width:760px; margin:0 auto 70px; padding:clamp(20px,4vw,34px); animation:pulse 5s ease-in-out infinite; }
+    .panel-heading { display:flex; align-items:center; gap:12px; padding-bottom:18px; border-bottom:1px solid rgba(75,184,255,.17); }
+    .hex { width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);border-radius:10px;font-size:19px; }
+    h2 { font-size:17px; letter-spacing:.12em; margin:0; }
+    .small { color:var(--muted); font-size:12px; margin-top:5px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0; }
+    .step { border:1px solid rgba(70,177,255,.18); border-radius:12px; padding:15px; background:rgba(3,15,29,.55); }
+    .step b { color:var(--cyan); font:11px monospace; letter-spacing:.12em; }
+    .step p { font-size:12px; color:var(--muted); line-height:1.5; margin:9px 0 0; }
+    .actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:20px; }
+    .btn { appearance:none; border:1px solid rgba(79,202,255,.65); border-radius:10px; padding:13px 18px; color:#eafaff; text-decoration:none; text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:.12em; cursor:pointer; background:linear-gradient(110deg, rgba(12,110,196,.8), rgba(10,61,115,.8)); box-shadow:0 0 18px rgba(26,149,255,.12); transition:.2s; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 0 25px rgba(26,175,255,.3); }
+    .btn.secondary { background:rgba(4,18,34,.7); border-color:rgba(115,173,213,.35); }
+    .btn:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+    .upload-area { margin-top:20px; border:1px dashed rgba(80,200,255,.48); border-radius:13px; padding:22px; text-align:center; background:rgba(4,19,35,.55); }
+    .upload-area label { display:block; cursor:pointer; }
+    .upload-area strong { display:block; color:var(--cyan); font-size:13px; margin-bottom:7px; }
+    .upload-area span { color:var(--muted); font-size:11px; }
+    input[type=file] { display:none; }
+    .preview { display:none; max-width:100%; max-height:230px; margin:16px auto 0; border-radius:9px; border:1px solid var(--line); }
+    .notice { color:#9db8cf; font-size:11px; line-height:1.65; margin:16px 0 0; }
+    .notice strong { color:#c8eaff; }
+    .locked { margin-top:22px; padding:17px; display:flex; align-items:center; justify-content:space-between; gap:14px; border:1px solid rgba(255,190,90,.28); border-radius:12px; background:rgba(65,43,13,.16); }
+    .locked-title { font-size:12px; font-weight:800; letter-spacing:.1em; }
+    .locked-sub { color:var(--muted); font-size:11px; margin-top:5px; }
+    .lock-icon { color:#ffd27b; font-size:23px; }
+    footer { text-align:center; color:#66829d; font:10px monospace; letter-spacing:.12em; padding:0 0 30px; }
+    #fileName { color:#bcecff; font-size:11px; margin-top:10px; overflow-wrap:anywhere; }
+    .toast { display:none; color:#ffd27b; font-size:12px; line-height:1.6; margin-top:13px; padding:12px; border:1px solid rgba(255,190,90,.25); border-radius:9px; background:rgba(65,43,13,.2); }
+    @media(max-width:620px) { .hero{padding:58px 0 36px}.steps{grid-template-columns:1fr}.step{display:flex;gap:13px;align-items:flex-start}.step p{margin:0}.locked{align-items:flex-start;flex-direction:column}.actions .btn{width:100%} }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand-mini">FAS // ACCESS TERMINAL</div>
+      <div class="status">SYSTEM ONLINE</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="orb" aria-hidden="true"><div class="orb-inner"></div></div>
+        <div class="eyebrow">Restricted community gateway</div>
+        <h1>FRAGMENT'S<span>ACTION AND STUFF</span></h1>
+        <p class="subtitle">A private access point for the community. Complete the access steps below to continue.</p>
+      </section>
+
+      <section class="panel access">
+        <div class="panel-heading">
+          <div class="hex">⌁</div>
+          <div>
+            <h2>ACCESS PROTOCOL</h2>
+            <div class="small">Follow the steps to prepare your access request.</div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step"><b>01 // COMMUNITY</b><p>Open the Discord invite and find the private access instructions.</p></div>
+          <div class="step"><b>02 // FOLLOW</b><p>Visit the TikTok profile and follow the account.</p></div>
+          <div class="step"><b>03 // PROOF</b><p>Choose a screenshot showing the followed account state.</p></div>
+        </div>
+
+        <div class="actions">
+          <!-- Replace the # values with your real Discord invite and TikTok profile URLs. -->
+          <a class="btn" id="discordBtn" href="#" target="_blank" rel="noopener">Open Discord ↗</a>
+          <a class="btn secondary" id="tiktokBtn" href="#" target="_blank" rel="noopener">Open TikTok ↗</a>
+        </div>
+
+        <div class="upload-area">
+          <label for="proofFile">
+            <strong>＋ SELECT FOLLOW SCREENSHOT</strong>
+            <span>PNG, JPG or WEBP · Choose an image from your device</span>
+          </label>
+          <input id="proofFile" type="file" accept="image/png,image/jpeg,image/webp">
+          <div id="fileName">NO FILE SELECTED</div>
+          <img id="preview" class="preview" alt="Screenshot preview">
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="continueBtn" disabled type="button">Continue to verification</button>
+        </div>
+        <div class="toast" id="message" role="status"></div>
+
+        <p class="notice"><strong>Verification status:</strong> Screenshot upload and preview are prepared in this page. GitHub Pages is static hosting, so it cannot securely verify a TikTok follow or approve a screenshot by itself. A secure verification service/backend must be connected before downloads can be unlocked. This page does not claim that a screenshot has been verified.</p>
+
+        <div class="locked">
+          <div>
+            <div class="locked-title">DOWNLOAD ACCESS // LOCKED</div>
+            <div class="locked-sub">Complete verification to unlock the download area.</div>
+          </div>
+          <div class="lock-icon" aria-hidden="true">▣</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>FRAGMENT'S ACTION AND STUFF // ACCESS NODE 001</footer>
+  </div>
+
+  <script>
+    /*
+      SETUP:
+      1. Replace DISCORD_INVITE with your Discord invite URL.
+      2. Replace TIKTOK_PROFILE with your TikTok profile URL.
+      3. A backend is still required for real screenshot review/verification
+         and secure download authorization. Do not put secret API keys here.
+    */
+    const DISCORD_INVITE = "YOUR_DISCORD_INVITE_URL";
+    const TIKTOK_PROFILE = "YOUR_TIKTOK_PROFILE_URL";
+
+    document.getElementById("discordBtn").href =
+      DISCORD_INVITE.startsWith("https://") ? DISCORD_INVITE : "#";
+    document.getElementById("tiktokBtn").href =
+      TIKTOK_PROFILE.startsWith("https://") ? TIKTOK_PROFILE : "#";
+
+    const input = document.getElementById("proofFile");
+    const preview = document.getElementById("preview");
+    const fileName = document.getElementById("fileName");
+    const continueBtn = document.getElementById("continueBtn");
+    const message = document.getElementById("message");
+    let selectedFile = null;
+    let previewUrl = null;
+
+    input.addEventListener("change", () => {
+      selectedFile = input.files && input.files[0] ? input.files[0] : null;
+      message.style.display = "none";
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (!selectedFile) {
+        preview.style.display = "none";
+        fileName.textContent = "NO FILE SELECTED";
+        continueBtn.disabled = true;
+        return;
+      }
+      if (!["image/png", "image/jpeg", "image/webp"].includes(selectedFile.type)) {
+        selectedFile = null;
+        input.value = "";
+        fileName.textContent = "UNSUPPORTED FILE TYPE";
+        preview.style.display = "none";
+        continueBtn.disabled = true;
+        return;
+      }
+      previewUrl = URL.createObjectURL(selectedFile);
+      preview.src = previewUrl;
+      preview.style.display = "block";
+      fileName.textContent = selectedFile.name;
+      continueBtn.disabled = false;
+    });
+
+    continueBtn.addEventListener("click", () => {
+      if (!selectedFile) return;
+      message.textContent =
+        "Screenshot selected. No verification has happened yet: this GitHub Pages site has no secure verification backend connected. The download remains locked until one is configured.";
+      message.style.display = "block";
+    });
+  </script>
+</body>
+</html>
